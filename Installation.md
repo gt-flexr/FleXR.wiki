@@ -24,28 +24,28 @@ cd opencv-3.4.10 && mkdir build && cd build
 ##### Without CUDA
 ```bash
 cmake \
--D CMAKE_BUILD_TYPE=RELEASE \
--D BUILD_opencv_python3=ON \
--D CMAKE_INSTALL_PREFIX=/usr/local \
--D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
--D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
--D PYTHON3_EXECUTABLE=/usr/bin/python3 \
--D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
--D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
--D PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
--D WITH_OPENCL=ON \
--D ENABLE_FAST_MATH=1 \
--D WITH_V4L=ON \
--D WITH_QT=OFF \
--D WITH_OPENGL=ON \
--D WITH_GSTREAMER=ON \
--D CUDA_NVCC_FLAGS=--expt-relaxed-constexpr \
--D INSTALL_PYTHON_EXAMPLES=ON \
--D OPENCV_GENERATE_PKGCONFIG=YES \
--D OPENCV_PC_FILE_NAME=opencv.pc \
--D OPENCV_ENABLE_NONFREE=ON \
--D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
--D BUILD_EXAMPLES=ON ..
+    -D CMAKE_BUILD_TYPE=RELEASE \
+    -D BUILD_opencv_python3=ON \
+    -D CMAKE_INSTALL_PREFIX=/usr/local \
+    -D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
+    -D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
+    -D PYTHON3_EXECUTABLE=/usr/bin/python3 \
+    -D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
+    -D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
+    -D PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
+    -D WITH_OPENCL=ON \
+    -D ENABLE_FAST_MATH=1 \
+    -D WITH_V4L=ON \
+    -D WITH_QT=OFF \
+    -D WITH_OPENGL=ON \
+    -D WITH_GSTREAMER=ON \
+    -D CUDA_NVCC_FLAGS=--expt-relaxed-constexpr \
+    -D INSTALL_PYTHON_EXAMPLES=ON \
+    -D OPENCV_GENERATE_PKGCONFIG=YES \
+    -D OPENCV_PC_FILE_NAME=opencv.pc \
+    -D OPENCV_ENABLE_NONFREE=ON \
+    -D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
+    -D BUILD_EXAMPLES=ON ..
 make -j4
 sudo make install
 ```
@@ -54,33 +54,33 @@ sudo make install
 From OpenCV4, your CUDA arch version must be >=5.3 (https://en.wikipedia.org/wiki/CUDA#GPUs_supported). If your GPU has the lower arch version, use 3.4.
 ```bash
 cmake \
--D CMAKE_BUILD_TYPE=RELEASE \
--D BUILD_opencv_python3=ON \
--D CMAKE_INSTALL_PREFIX=/usr/local \
--D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
--D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
--D PYTHON3_EXECUTABLE=/usr/bin/python3 \
--D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
--D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
--D PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
--D WITH_OPENCL=ON \
--D WITH_CUDA=ON \
--D WITH_CUBLAS=1 \
--D ENABLE_FAST_MATH=1 \
--D CUDA_FAST_MATH=1 \
--D CUDA_ARCH_BIN=YOUR_GPU_ARCH_BIN \
--D BUILD_opencv_cudacodec=OFF \
--D WITH_V4L=ON \
--D WITH_QT=OFF \
--D WITH_OPENGL=ON \
--D WITH_GSTREAMER=ON \
--D CUDA_NVCC_FLAGS=--expt-relaxed-constexpr \
--D INSTALL_PYTHON_EXAMPLES=ON \
--D OPENCV_GENERATE_PKGCONFIG=YES \
--D OPENCV_PC_FILE_NAME=opencv.pc \
--D OPENCV_ENABLE_NONFREE=ON \
--D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
--D BUILD_EXAMPLES=ON ..
+    -D CMAKE_BUILD_TYPE=RELEASE \
+    -D BUILD_opencv_python3=ON \
+    -D CMAKE_INSTALL_PREFIX=/usr/local \
+    -D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
+    -D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
+    -D PYTHON3_EXECUTABLE=/usr/bin/python3 \
+    -D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
+    -D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
+    -D PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
+    -D WITH_OPENCL=ON \
+    -D WITH_CUDA=ON \
+    -D WITH_CUBLAS=1 \
+    -D ENABLE_FAST_MATH=1 \
+    -D CUDA_FAST_MATH=1 \
+    -D CUDA_ARCH_BIN=YOUR_GPU_ARCH_BIN \
+    -D BUILD_opencv_cudacodec=OFF \
+    -D WITH_V4L=ON \
+    -D WITH_QT=OFF \
+    -D WITH_OPENGL=ON \
+    -D WITH_GSTREAMER=ON \
+    -D CUDA_NVCC_FLAGS=--expt-relaxed-constexpr \
+    -D INSTALL_PYTHON_EXAMPLES=ON \
+    -D OPENCV_GENERATE_PKGCONFIG=YES \
+    -D OPENCV_PC_FILE_NAME=opencv.pc \
+    -D OPENCV_ENABLE_NONFREE=ON \
+    -D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
+    -D BUILD_EXAMPLES=ON ..
 make -j4
 sudo make install
 ```
