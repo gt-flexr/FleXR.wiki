@@ -1,1 +1,99 @@
-# MXRE Install
+# MXRE Installation
+## Ubuntu
+### MXRE Dependencies
+#### OpenCV
+```bash
+# Install libraries
+sudo apt install build-essential cmake pkg-config unzip yasm \ 
+    checkinstall libjpeg-dev libpng-dev libtiff-dev libavcodec-dev \
+    libavformat-dev libswscale-dev libavresample-dev \
+    libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+    libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev \
+    libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils \
+    libfaac-dev libmp3lame-dev libvorbis-dev libgtk-3-dev \
+    libatlas-base-dev gfortran ocl-icd-opencl-dev
+
+# Get OpenCV >=3.4.10
+wget -O opencv.zip https://github.com/opencv/opencv/archive/3.4.10.zip
+wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/3.4.10.zip
+unzip opencv.zip
+unzip opencv_contrib.zip
+cd opencv-3.4.10 && mkdir build && cd build
+```
+
+##### Without CUDA
+```bash
+cmake \
+-D CMAKE_BUILD_TYPE=RELEASE \
+-D BUILD_opencv_python3=ON \
+-D CMAKE_INSTALL_PREFIX=/usr/local \
+-D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
+-D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
+-D PYTHON3_EXECUTABLE=/usr/bin/python3 \
+-D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
+-D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
+-D PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
+-D WITH_OPENCL=ON \
+-D ENABLE_FAST_MATH=1 \
+-D WITH_V4L=ON \
+-D WITH_QT=OFF \
+-D WITH_OPENGL=ON \
+-D WITH_GSTREAMER=ON \
+-D CUDA_NVCC_FLAGS=--expt-relaxed-constexpr \
+-D INSTALL_PYTHON_EXAMPLES=ON \
+-D OPENCV_GENERATE_PKGCONFIG=YES \
+-D OPENCV_PC_FILE_NAME=opencv.pc \
+-D OPENCV_ENABLE_NONFREE=ON \
+-D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
+-D BUILD_EXAMPLES=ON ..
+```
+
+##### With CUDA
+From OpenCV4, your CUDA arch version must be >=5.3 (https://en.wikipedia.org/wiki/CUDA#GPUs_supported). If your GPU has the lower arch version, use 3.4.
+```bash
+cmake \
+-D CMAKE_BUILD_TYPE=RELEASE \
+-D BUILD_opencv_python3=ON \
+-D CMAKE_INSTALL_PREFIX=/usr/local \
+-D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
+-D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
+-D PYTHON3_EXECUTABLE=/usr/bin/python3 \
+-D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
+-D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
+-D PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.6m.so \
+-D WITH_OPENCL=ON \
+-D WITH_CUDA=ON \
+-D WITH_CUBLAS=1 \
+-D ENABLE_FAST_MATH=1 \
+-D CUDA_FAST_MATH=1 \
+-D CUDA_ARCH_BIN=YOUR_GPU_ARCH_BIN \
+-D BUILD_opencv_cudacodec=OFF \
+-D WITH_V4L=ON \
+-D WITH_QT=OFF \
+-D WITH_OPENGL=ON \
+-D WITH_GSTREAMER=ON \
+-D CUDA_NVCC_FLAGS=--expt-relaxed-constexpr \
+-D INSTALL_PYTHON_EXAMPLES=ON \
+-D OPENCV_GENERATE_PKGCONFIG=YES \
+-D OPENCV_PC_FILE_NAME=opencv.pc \
+-D OPENCV_ENABLE_NONFREE=ON \
+-D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
+-D BUILD_EXAMPLES=ON ..
+```
+
+
+#### OpenGL
+```bash
+sudo apt install 
+    libglfw3-dev libgles2-mesa-dev mesa-utils freeglut3-dev \
+    libglu1-mesa libglu1-mesa-dev mesa-common-dev mesa-utils-extra \
+    libglew1.5 libglew1.5-dev libgl1-mesa-glx libgl1-mesa-dev
+```
+
+#### RaftLib
+```
+git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
+mkdir build && cd build && cmake ..
+make -j4 && make test
+sudo make install
+```
