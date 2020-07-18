@@ -46,6 +46,8 @@ cmake \
 -D OPENCV_ENABLE_NONFREE=ON \
 -D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
 -D BUILD_EXAMPLES=ON ..
+make -j4
+sudo make install
 ```
 
 ##### With CUDA
@@ -79,6 +81,8 @@ cmake \
 -D OPENCV_ENABLE_NONFREE=ON \
 -D OPENCV_EXTRA_MODULES_PATH=YOUR_PATH/opencv_contrib/modules \
 -D BUILD_EXAMPLES=ON ..
+make -j4
+sudo make install
 ```
 
 
