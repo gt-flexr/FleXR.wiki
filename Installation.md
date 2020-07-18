@@ -1,1 +1,1 @@
-# MXRE Wiki
+# MXRE Install
