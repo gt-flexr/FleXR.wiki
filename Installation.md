@@ -97,3 +97,5 @@ mkdir build && cd build && cmake ..
 make -j4 && make test
 sudo make install
 ```
+
+### MXRE Install
