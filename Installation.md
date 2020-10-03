@@ -101,4 +101,79 @@ make -j4 && make test
 sudo make install
 ```
 
+#### ZeroMQ
+```
+sudo apt-get install libzmq3-dev
+```
+
+#### FFmpeg
+##### FFmpeg dependencies
+```
+sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
+  build-essential libass-dev libfreetype6-dev libsdl2-dev \
+  libtool libva-dev libvdpau-dev libvorbis-dev libxcb1-dev libxcb-shm0-dev \
+  libxcb-xfixes0-dev pkg-config texinfo wget zlib1g-dev nasm yasm libx264-dev \
+  libx265-dev libnuma-dev libvpx-dev libfdk-aac-dev libmp3lame-dev \
+  libopus-dev
+```
+##### Without NVCODEC
+```
+PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
+./configure \
+  --prefix="$(pwd)/build" \
+  --pkg-config-flags="--static" \
+  --extra-libs="-lpthread -lm" \
+  --bindir="$(pwd)/build/bin" \
+  --enable-gpl \
+  --enable-libass \
+  --enable-libfdk-aac \
+  --enable-libfreetype \
+  --enable-libmp3lame \
+  --enable-libopus \
+  --enable-libvorbis \
+  --enable-libvpx \
+  --enable-libx264 \
+  --enable-libx265 \
+  --enable-nonfree && \
+  make -j4 && \
+  make install
+sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
+```
+##### With NVCODEC
+```
+# nvcodecs
+git clone https://github.com/FFmpeg/nv-codec-headers.git && cd nv-codec-headers
+git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # https://github.com/FFmpeg/nv-codec-headers
+make -j4 && sudo make install
+
+# ffmpeg
+export LD_LIBRARY_PATH=YOUR_CUDA_LIB_PATH # ex) /usr/local/cuda/lib64 
+PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
+./configure \
+  --prefix="$(pwd)/build" \
+  --pkg-config-flags="--static" \
+  --extra-libs="-lpthread -lm" \
+  --bindir="$(pwd)/build/bin" \
+  --enable-gpl \
+  --enable-libass \
+  --enable-libfdk-aac \
+  --enable-libfreetype \
+  --enable-libmp3lame \
+  --enable-libopus \
+  --enable-libvorbis \
+  --enable-libvpx \
+  --enable-libx264 \
+  --enable-libx265 \
+  --enable-cuda  \
+  --enable-cuvid \
+  --enable-nvenc \
+  --enable-libnpp \
+  --extra-cflags=YOUR_CUDA_INCLUDE_PATH # ex) -I/usr/local/cuda/include \
+  --extra-ldflags=YOUR_CUDA_LIB_PATH # ex) -L/usr/local/cuda/lib64 \
+  --enable-nonfree && \
+  make -j4 && \
+  make install
+sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
+```
+
 ### MXRE Install
