@@ -107,7 +107,7 @@ sudo apt-get install libzmq3-dev
 ```
 
 #### FFmpeg
-##### FFmpeg dependencies
+##### FFmpeg dependencies & sources
 ```
 sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   build-essential libass-dev libfreetype6-dev libsdl2-dev \
@@ -115,6 +115,8 @@ sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   libxcb-xfixes0-dev pkg-config texinfo wget zlib1g-dev nasm yasm libx264-dev \
   libx265-dev libnuma-dev libvpx-dev libfdk-aac-dev libmp3lame-dev \
   libopus-dev
+git clone https://github.com/FFmpeg/FFmpeg.git
+cd FFmpeg && git checkout release/4.3
 ```
 ##### Without NVCODEC
 ```
