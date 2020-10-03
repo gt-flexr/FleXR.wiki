@@ -143,7 +143,7 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 ```
 # nvcodecs
 git clone https://github.com/FFmpeg/nv-codec-headers.git && cd nv-codec-headers
-git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # https://github.com/FFmpeg/nv-codec-headers
+git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # refer [here](https://github.com/FFmpeg/nv-codec-headers)
 make -j4 && sudo make install
 
 # ffmpeg
@@ -168,8 +168,8 @@ PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
   --enable-cuvid \
   --enable-nvenc \
   --enable-libnpp \
-  --extra-cflags=YOUR_CUDA_INCLUDE_PATH # ex) -I/usr/local/cuda/include \
-  --extra-ldflags=YOUR_CUDA_LIB_PATH # ex) -L/usr/local/cuda/lib64 \
+  --extra-cflags=YOUR_CUDA_INCLUDE_PATH \ # ex) -I/usr/local/cuda/include
+  --extra-ldflags=YOUR_CUDA_LIB_PATH \ # ex) -L/usr/local/cuda/lib64
   --enable-nonfree && \
   make -j4 && \
   make install
