@@ -4,14 +4,7 @@
 #### OpenCV
 ```bash
 # Install libraries
-sudo apt install build-essential cmake pkg-config unzip yasm \ 
-    checkinstall libjpeg-dev libpng-dev libtiff-dev libavcodec-dev \
-    libavformat-dev libswscale-dev libavresample-dev \
-    libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
-    libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev \
-    libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils \
-    libfaac-dev libmp3lame-dev libvorbis-dev libgtk-3-dev \
-    libatlas-base-dev gfortran ocl-icd-opencl-dev
+sudo apt install build-essential cmake pkg-config unzip yasm checkinstall libjpeg-dev libpng-dev libtiff-dev libavcodec-dev libavformat-dev libswscale-dev libavresample-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils libfaac-dev libmp3lame-dev libvorbis-dev libgtk-3-dev libatlas-base-dev gfortran ocl-icd-opencl-dev
 
 # Get OpenCV >=3.4.10
 wget -O opencv.zip https://github.com/opencv/opencv/archive/3.4.10.zip
