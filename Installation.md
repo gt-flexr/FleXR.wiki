@@ -81,7 +81,16 @@ sudo make install
 
 #### OpenGL
 ```bash
+# OpenGL
 sudo apt install libglfw3-dev libgles2-mesa-dev mesa-utils freeglut3-dev libglu1-mesa libglu1-mesa-dev mesa-common-dev mesa-utils-extra libglew1.5 libglew1.5-dev libgl1-mesa-glx libgl1-mesa-dev
+
+# GLM
+sudo apt install libglm-dev
+
+# Assimp
+wget -O assimp.zip https://github.com/assimp/assimp/archive/v4.1.0.zip && unzip assimp.zip
+cd assimp-4.1.0 && mkdir build && cd build
+cmake .. && make -j4 && sudo make install
 ```
 
 #### RaftLib
