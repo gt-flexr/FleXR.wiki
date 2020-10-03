@@ -115,11 +115,11 @@ sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   libxcb-xfixes0-dev pkg-config texinfo wget zlib1g-dev nasm yasm libx264-dev \
   libx265-dev libnuma-dev libvpx-dev libfdk-aac-dev libmp3lame-dev \
   libopus-dev
-git clone https://github.com/FFmpeg/FFmpeg.git
-cd FFmpeg && git checkout release/4.3
 ```
 ##### Without NVCODEC
 ```
+git clone https://github.com/FFmpeg/FFmpeg.git
+cd FFmpeg && git checkout release/4.3
 PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 ./configure \
   --prefix="$(pwd)/build" \
@@ -149,6 +149,8 @@ git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # refer https://github.com/FFmpe
 make -j4 && sudo make install
 
 # ffmpeg
+git clone https://github.com/FFmpeg/FFmpeg.git
+cd FFmpeg && git checkout release/4.3
 export LD_LIBRARY_PATH=YOUR_CUDA_LIB_PATH # ex) /usr/local/cuda/lib64 
 PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 ./configure \
