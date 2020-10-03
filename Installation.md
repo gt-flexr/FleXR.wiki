@@ -81,10 +81,7 @@ sudo make install
 
 #### OpenGL
 ```bash
-sudo apt install 
-    libglfw3-dev libgles2-mesa-dev mesa-utils freeglut3-dev \
-    libglu1-mesa libglu1-mesa-dev mesa-common-dev mesa-utils-extra \
-    libglew1.5 libglew1.5-dev libgl1-mesa-glx libgl1-mesa-dev
+sudo apt install libglfw3-dev libgles2-mesa-dev mesa-utils freeglut3-dev libglu1-mesa libglu1-mesa-dev mesa-common-dev mesa-utils-extra libglew1.5 libglew1.5-dev libgl1-mesa-glx libgl1-mesa-dev
 ```
 
 #### RaftLib
