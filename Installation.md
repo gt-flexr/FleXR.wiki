@@ -150,7 +150,7 @@ make -j4 && sudo make install
 
 # ffmpeg
 git clone https://github.com/FFmpeg/FFmpeg.git
-cd FFmpeg && git checkout release/4.3
+cd FFmpeg && git checkout release/3.4
 export LD_LIBRARY_PATH=YOUR_CUDA_LIB_PATH # ex) /usr/local/cuda/lib64 
 PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 ./configure \
