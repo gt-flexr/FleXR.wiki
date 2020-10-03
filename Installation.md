@@ -44,7 +44,7 @@ sudo make install
 ```
 
 ##### With CUDA
-From OpenCV4, your CUDA arch version must be >=5.3 (https://en.wikipedia.org/wiki/CUDA#GPUs_supported). If your GPU has the lower arch version, use 3.4.
+From OpenCV4, your CUDA arch version must be >=5.3 by [this reference](https://en.wikipedia.org/wiki/CUDA#GPUs_supported). If your GPU has the lower arch version, use 3.4.
 ```bash
 cmake \
     -D CMAKE_BUILD_TYPE=RELEASE \
@@ -143,7 +143,7 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 ```
 # nvcodecs
 git clone https://github.com/FFmpeg/nv-codec-headers.git && cd nv-codec-headers
-git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # refer [here](https://github.com/FFmpeg/nv-codec-headers)
+git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # refer https://github.com/FFmpeg/nv-codec-headers
 make -j4 && sudo make install
 
 # ffmpeg
