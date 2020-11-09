@@ -30,7 +30,7 @@ cmake \
     -D ENABLE_FAST_MATH=1 \
     -D WITH_V4L=ON \
     -D WITH_VTK=ON \
-    -D WITH_QT=ON \
+    -D WITH_QT=OFF \
     -D WITH_OPENGL=ON \
     -D WITH_GSTREAMER=ON \
     -D CUDA_NVCC_FLAGS=--expt-relaxed-constexpr \
@@ -65,7 +65,7 @@ cmake \
     -D CUDA_ARCH_BIN=YOUR_GPU_ARCH_BIN \
     -D BUILD_opencv_cudacodec=OFF \
     -D WITH_V4L=ON \
-    -D WITH_QT=ON \
+    -D WITH_QT=OFF \
     -D WITH_VTK=ON \
     -D WITH_OPENGL=ON \
     -D WITH_GSTREAMER=ON \
