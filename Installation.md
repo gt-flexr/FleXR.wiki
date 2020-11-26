@@ -105,7 +105,17 @@ sudo make install
 
 #### ZeroMQ
 ```
-sudo apt-get install libzmq3-dev
+# libzmq
+git clone https://github.com/zeromq/libzmq.git && cd libzmq
+mkdir build && cd build && cmake ..
+make -j4
+sudo make install
+
+# cppzmq
+git clone https://github.com/zeromq/cppzmq.git && cd cppzmq
+mkdir build && cd build && cmake ..
+make -j4
+sudo make install
 ```
 
 #### FFmpeg
