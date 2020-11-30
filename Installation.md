@@ -80,6 +80,7 @@ make -j4
 sudo make install
 ```
 
+---
 
 #### OpenGL
 ```bash
@@ -95,6 +96,8 @@ cd assimp-4.1.0 && mkdir build && cd build
 cmake .. && make -j4 && sudo make install
 ```
 
+---
+
 #### RaftLib
 ```
 git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
@@ -102,6 +105,8 @@ mkdir build && cd build && cmake ..
 make -j4 && make test
 sudo make install
 ```
+
+---
 
 #### ZeroMQ
 ```
@@ -117,6 +122,8 @@ mkdir build && cd build && cmake ..
 make -j4
 sudo make install
 ```
+
+---
 
 #### FFmpeg
 ##### FFmpeg dependencies & sources
@@ -192,6 +199,8 @@ PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 ```
 
+---
+
 #### spdlog
 ```
 git clone https://github.com/gabime/spdlog.git
@@ -199,6 +208,8 @@ cd spdlog && mkdir build && cd build
 cmake .. && make -j4
 sudo make install
 ```
+
+---
 
 ### MXRE Install
 #### Resources
