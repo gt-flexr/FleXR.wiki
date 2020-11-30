@@ -192,6 +192,14 @@ PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 ```
 
+#### spdlog
+```
+git clone https://github.com/gabime/spdlog.git
+cd spdlog && mkdir build && cd build
+cmake .. && make -j4
+sudo make install
+```
+
 ### MXRE Install
 #### Resources
 All graphics resources for examples can be found [here](https://drive.google.com/drive/folders/15-M4U2OQS29UK85EzUB_a-TwBy_j5TCH). Download graphic models and video into mixre_project_home/resources.
