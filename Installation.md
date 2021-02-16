@@ -111,6 +111,7 @@ sudo make install
 #### ZeroMQ
 ```
 # libzmq
+sudo apt install libsodium-dev
 git clone https://github.com/zeromq/libzmq.git && cd libzmq
 mkdir build && cd build && cmake ..
 make -j4
