@@ -202,6 +202,16 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 
 ---
 
+#### yaml-cpp
+```
+git clone https://github.com/jbeder/yaml-cpp.git
+cd yaml-cpp && mkdir build && cd build
+cmake .. -DYAML_BUILD_SHARED_LIBS=OFF && make -j4 && ./test/yaml-cpp-tests
+sudo make install
+```
+
+---
+
 #### spdlog
 ```
 git clone https://github.com/gabime/spdlog.git
