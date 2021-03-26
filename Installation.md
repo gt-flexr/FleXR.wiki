@@ -1,7 +1,7 @@
 # MXRE Installation
 ## Ubuntu
 ### MXRE Dependencies
-#### OpenCV
+1. OpenCV
 ```bash
 # Install libraries
 sudo apt install build-essential cmake pkg-config unzip yasm checkinstall libjpeg-dev libpng-dev libtiff-dev libavcodec-dev libavformat-dev libswscale-dev libavresample-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils libfaac-dev libmp3lame-dev libvorbis-dev libgtk-3-dev libatlas-base-dev gfortran ocl-icd-opencl-dev
@@ -82,7 +82,7 @@ sudo make install
 
 ---
 
-#### OpenGL
+2. OpenGL
 ```bash
 # OpenGL
 sudo apt install libglfw3-dev libgles2-mesa-dev mesa-utils freeglut3-dev libglu1-mesa libglu1-mesa-dev mesa-common-dev mesa-utils-extra libglew1.5 libglew1.5-dev libgl1-mesa-glx libgl1-mesa-dev glmark2 glmark2-es2
@@ -98,7 +98,7 @@ cmake .. && make -j4 && sudo make install
 
 ---
 
-#### RaftLib
+3. RaftLib
 ```
 git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
 mkdir build && cd build && cmake ..
@@ -108,7 +108,7 @@ sudo make install
 
 ---
 
-#### ZeroMQ
+4. ZeroMQ
 ```
 # libzmq
 sudo apt install libsodium-dev
@@ -126,7 +126,7 @@ sudo make install
 
 ---
 
-#### FFmpeg
+5. FFmpeg
 ##### FFmpeg dependencies & sources
 ```
 sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
@@ -202,7 +202,7 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 
 ---
 
-#### yaml-cpp
+6. yaml-cpp
 ```
 git clone https://github.com/jbeder/yaml-cpp.git
 cd yaml-cpp && mkdir build && cd build
@@ -212,7 +212,7 @@ sudo make install
 
 ---
 
-#### spdlog
+7. spdlog
 ```
 git clone https://github.com/gabime/spdlog.git
 cd spdlog && mkdir build && cd build
