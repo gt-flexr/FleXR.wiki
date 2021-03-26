@@ -1,7 +1,7 @@
 # MXRE Installation
 ## Ubuntu
 ### MXRE Dependencies
-1. OpenCV
+1. OpenCV: compile and install OpenCV from the source
 ```bash
 # Install libraries
 sudo apt install build-essential cmake pkg-config unzip yasm checkinstall libjpeg-dev libpng-dev libtiff-dev libavcodec-dev libavformat-dev libswscale-dev libavresample-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils libfaac-dev libmp3lame-dev libvorbis-dev libgtk-3-dev libatlas-base-dev gfortran ocl-icd-opencl-dev
@@ -15,6 +15,10 @@ cd opencv-3.4.10 && mkdir build && cd build
 ```
 
 ##### Without CUDA
+If you don't have Nidia GPU with CUDA, use these commands.
+
+You have to modify YOUR_VERSION and YOUR_PATH/opencv_contrib/modules with your versions and path.
+
 ```bash
 cmake \
     -D CMAKE_BUILD_TYPE=RELEASE \
@@ -45,7 +49,11 @@ sudo make install
 ```
 
 ##### With CUDA
+If you have Nidia GPU with CUDA, use these commands.
 From OpenCV4, your CUDA arch version must be >=5.3 by [this reference](https://en.wikipedia.org/wiki/CUDA#GPUs_supported). If your GPU has the lower arch version, use 3.4.
+
+You have to modify YOUR_VERSION and YOUR_PATH/opencv_contrib/modules with your versions and path.
+
 ```bash
 cmake \
     -D CMAKE_BUILD_TYPE=RELEASE \
@@ -98,7 +106,7 @@ cmake .. && make -j4 && sudo make install
 
 ---
 
-3. RaftLib
+3. RaftLib: compile and install RaftLib from the source
 ```
 git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
 mkdir build && cd build && cmake ..
@@ -108,7 +116,7 @@ sudo make install
 
 ---
 
-4. ZeroMQ
+4. ZeroMQ: compile and install ZeroMQ from the source
 ```
 # libzmq
 sudo apt install libsodium-dev
@@ -126,8 +134,8 @@ sudo make install
 
 ---
 
-5. FFmpeg
-##### FFmpeg dependencies & sources
+5. FFmpeg: compile and install FFmpeg from the source
+##### Install FFmpeg dependencies
 ```
 sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   build-essential libass-dev libfreetype6-dev libsdl2-dev \
@@ -136,7 +144,11 @@ sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   libx265-dev libnuma-dev libvpx-dev libfdk-aac-dev libmp3lame-dev \
   libopus-dev
 ```
+
 ##### Without NVCODEC
+NVCODEC is Nvidia CUDA accelerated GPU encoder/decoder. If you don't have Nvidia GPU with CUDA, follow these scripts.
+You have to modify YOUR_PKG_CONFIG_PATH.
+
 ```
 git clone https://github.com/FFmpeg/FFmpeg.git
 cd FFmpeg && git checkout release/4.3
@@ -161,11 +173,17 @@ PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
   make install
 sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 ```
+
 ##### With NVCODEC
+NVCODEC is Nvidia CUDA accelerated encoder/decoder. If you have Nvidia GPU with CUDA & Nvidia-driver, follow these scripts.
+
+You need to checkout to the proper version of nv-codec-headers w.r.t. your Nvidia-driver version.
+You have to modify NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER, YOUR_CUDA_LIB_PATH, YOUR_CUDA_INCLUDE_PATH, YOUR_CUDA_LIB_PATH, and YOUR_PKG_CONFIG_PATH.
+
 ```
 # nvcodecs
 git clone https://github.com/FFmpeg/nv-codec-headers.git && cd nv-codec-headers
-git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # refer https://github.com/FFmpeg/nv-codec-headers
+git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # refer README of each branch in https://github.com/FFmpeg/nv-codec-headers
 make -j4 && sudo make install
 
 # ffmpeg
@@ -223,6 +241,13 @@ sudo make install
 ---
 
 ### MXRE Install
+#### Get codes and compile
+```
+git clone https://github.com/jheo4/mxre.git && cd mxre
+mkdir builds && cd builds && cmake ..
+make -j4
+```
+
 #### Resources
 All graphics resources for examples can be found [here](https://drive.google.com/drive/folders/15-M4U2OQS29UK85EzUB_a-TwBy_j5TCH). Download graphic models and video into mixre_project_home/resources.
 ```
