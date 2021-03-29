@@ -240,6 +240,16 @@ sudo make install
 
 ---
 
+8. uvgRTP (Temporary)
+```
+git clone https://github.com/jheo4/uvgRTP.git
+cd uvgRTP && git checkout install_test && mkdir build && cd build
+cmake .. && make -j4
+sudo make install
+```
+
+---
+
 ### MXRE Install
 #### Get codes and compile
 ```
