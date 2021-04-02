@@ -1,7 +1,7 @@
 # MXRE Installation
 ## Ubuntu
 ### MXRE Dependencies
-1. OpenCV: compile and install OpenCV from the source
+#### 1. OpenCV: compile and install OpenCV from the source
 ```bash
 # Install libraries
 sudo apt install build-essential cmake pkg-config unzip yasm checkinstall libjpeg-dev libpng-dev libtiff-dev libavcodec-dev libavformat-dev libswscale-dev libavresample-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils libfaac-dev libmp3lame-dev libvorbis-dev libgtk-3-dev libatlas-base-dev gfortran ocl-icd-opencl-dev
@@ -14,7 +14,7 @@ unzip opencv_contrib.zip
 cd opencv-3.4.10 && mkdir build && cd build
 ```
 
-##### Without CUDA
+##### 1.1. Without CUDA
 If you don't have Nidia GPU with CUDA, use these commands.
 
 You have to modify YOUR_VERSION and YOUR_PATH/opencv_contrib/modules with your versions and path.
@@ -48,7 +48,7 @@ make -j4
 sudo make install
 ```
 
-##### With CUDA
+##### 1.2. With CUDA
 If you have Nidia GPU with CUDA, use these commands.
 From OpenCV4, your CUDA arch version must be >=5.3 by [this reference](https://en.wikipedia.org/wiki/CUDA#GPUs_supported). If your GPU has the lower arch version, use 3.4.
 
@@ -60,7 +60,7 @@ cmake \
     -D BUILD_opencv_python3=ON \
     -D CMAKE_INSTALL_PREFIX=/usr/local \
     -D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
-    -D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
+    -D CMAKE_C_COMP2. ILER=/usr/bin/gcc-YOUR_VERSION \
     -D PYTHON3_EXECUTABLE=/usr/bin/python3 \
     -D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
     -D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
@@ -90,7 +90,7 @@ sudo make install
 
 ---
 
-2. OpenGL
+#### 2. OpenGL
 ```bash
 # OpenGL
 sudo apt install libglfw3-dev libgles2-mesa-dev mesa-utils freeglut3-dev libglu1-mesa libglu1-mesa-dev mesa-common-dev mesa-utils-extra libglew1.5 libglew1.5-dev libgl1-mesa-glx libgl1-mesa-dev glmark2 glmark2-es2
@@ -106,7 +106,7 @@ cmake .. && make -j4 && sudo make install
 
 ---
 
-3. RaftLib: compile and install RaftLib from the source
+#### 3. RaftLib: compile and install RaftLib from the source
 ```
 git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
 mkdir build && cd build && cmake ..
@@ -116,7 +116,7 @@ sudo make install
 
 ---
 
-4. ZeroMQ: compile and install ZeroMQ from the source
+#### 4. ZeroMQ: compile and install ZeroMQ from the source
 ```
 # libzmq
 sudo apt install libsodium-dev
@@ -134,8 +134,8 @@ sudo make install
 
 ---
 
-5. FFmpeg: compile and install FFmpeg from the source
-##### Install FFmpeg dependencies
+#### 5. FFmpeg: compile and install FFmpeg from the source
+##### 5.1. Install FFmpeg dependencies
 ```
 sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   build-essential libass-dev libfreetype6-dev libsdl2-dev \
@@ -145,7 +145,7 @@ sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   libopus-dev
 ```
 
-##### Without NVCODEC
+##### 5.2. Without NVCODEC
 NVCODEC is Nvidia CUDA accelerated GPU encoder/decoder. If you don't have Nvidia GPU with CUDA, follow these scripts.
 You have to modify YOUR_PKG_CONFIG_PATH.
 
@@ -174,7 +174,7 @@ PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 ```
 
-##### With NVCODEC
+##### 5.3. With NVCODEC
 NVCODEC is Nvidia CUDA accelerated encoder/decoder. If you have Nvidia GPU with CUDA & Nvidia-driver, follow these scripts.
 
 You need to checkout to the proper version of nv-codec-headers w.r.t. your Nvidia-driver version.
@@ -220,7 +220,7 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 
 ---
 
-6. yaml-cpp
+#### 6. yaml-cpp
 ```
 git clone https://github.com/jbeder/yaml-cpp.git
 cd yaml-cpp && mkdir build && cd build
@@ -230,7 +230,7 @@ sudo make install
 
 ---
 
-7. spdlog
+#### 7. spdlog
 ```
 git clone https://github.com/gabime/spdlog.git
 cd spdlog && mkdir build && cd build
@@ -240,14 +240,23 @@ sudo make install
 
 ---
 
-8. uvgRTP (Temporary)
+#### 8. uvgRTP (Temporary)
 ```
 git clone https://github.com/jheo4/uvgRTP.git
 cd uvgRTP && git checkout install_test && mkdir build && cd build
 cmake .. && make -j4
 sudo make install
 ```
+---
 
+#### 9. rosbag
+```
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+curl -sSL 'http://keyserver.ubuntu.com/pks/lookup?op=get&search=0xC1CF6E31E6BADE8868B172B4F42ED6FBAB17C654' | sudo apt-key add -
+sudo apt update
+sudo apt install ros-melodic-ros-base ros-melodic-rosbag
+echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc && source ~/.bashrc
+```
 ---
 
 ### MXRE Install
