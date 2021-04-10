@@ -52,7 +52,7 @@ sudo make install
 If you have Nidia GPU with CUDA, use these commands.
 From OpenCV4, your CUDA arch version must be >=5.3 by [this reference](https://en.wikipedia.org/wiki/CUDA#GPUs_supported). If your GPU has the lower arch version, use 3.4.
 
-You have to modify YOUR_VERSION and YOUR_PATH/opencv_contrib/modules with your versions and path.
+You have to modify YOUR_VERSION, YOUR_GPU_ARCH_BIN, and YOUR_PATH/opencv_contrib/modules with your versions and path.
 
 ```bash
 cmake \
@@ -60,7 +60,7 @@ cmake \
     -D BUILD_opencv_python3=ON \
     -D CMAKE_INSTALL_PREFIX=/usr/local \
     -D CMAKE_CXX_COMPILER=/usr/bin/g++-YOUR_VERSION \
-    -D CMAKE_C_COMP2. ILER=/usr/bin/gcc-YOUR_VERSION \
+    -D CMAKE_C_COMPILER=/usr/bin/gcc-YOUR_VERSION \
     -D PYTHON3_EXECUTABLE=/usr/bin/python3 \
     -D PYTHON_INCLUDE_DIR=/usr/include/python3.6 \
     -D PYTHON_INCLUDE_DIR2=/usr/include/x86_64-linux-gnu/python3.6m \
