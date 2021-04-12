@@ -109,6 +109,7 @@ cmake .. && make -j4 && sudo make install
 #### 3. RaftLib: compile and install RaftLib from the source
 ```
 git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
+git checkout v2020.07.01
 mkdir build && cd build && cmake ..
 make -j4 && make test
 sudo make install
@@ -121,12 +122,14 @@ sudo make install
 # libzmq
 sudo apt install libsodium-dev
 git clone https://github.com/zeromq/libzmq.git && cd libzmq
+git checkout v4.3.4
 mkdir build && cd build && cmake ..
 make -j4
 sudo make install
 
 # cppzmq
 git clone https://github.com/zeromq/cppzmq.git && cd cppzmq
+git checkout v4.7.0
 mkdir build && cd build && cmake ..
 make -j4
 sudo make install
@@ -150,8 +153,8 @@ NVCODEC is Nvidia CUDA accelerated GPU encoder/decoder. If you don't have Nvidia
 You have to modify YOUR_PKG_CONFIG_PATH.
 
 ```
-git clone https://github.com/FFmpeg/FFmpeg.git
-cd FFmpeg && git checkout release/4.3
+git clone https://github.com/FFmpeg/FFmpeg.git && cd FFmpeg
+git checkout release/4.3
 PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 ./configure \
   --prefix="$(pwd)/build" \
@@ -187,8 +190,8 @@ git checkout NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER # refer README of each branch in
 make -j4 && sudo make install
 
 # ffmpeg
-git clone https://github.com/FFmpeg/FFmpeg.git
-cd FFmpeg && git checkout release/3.4
+git clone https://github.com/FFmpeg/FFmpeg.git && cd FFmpeg
+git checkout release/4.3
 export LD_LIBRARY_PATH=YOUR_CUDA_LIB_PATH # ex) /usr/local/cuda/lib64 
 PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 ./configure \
@@ -222,8 +225,9 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 
 #### 6. yaml-cpp
 ```
-git clone https://github.com/jbeder/yaml-cpp.git
-cd yaml-cpp && mkdir build && cd build
+git clone https://github.com/jbeder/yaml-cpp.git && cd yaml-cpp
+git checkout yaml-cpp-0.6.3
+mkdir build && cd build
 cmake .. -DYAML_BUILD_SHARED_LIBS=OFF && make -j4 && ./test/yaml-cpp-tests
 sudo make install
 ```
@@ -232,8 +236,9 @@ sudo make install
 
 #### 7. spdlog
 ```
-git clone https://github.com/gabime/spdlog.git
-cd spdlog && mkdir build && cd build
+git clone https://github.com/gabime/spdlog.git && cd spdlog
+git checkout v1.8.2
+mkdir build && cd build
 cmake .. && make -j4
 sudo make install
 ```
