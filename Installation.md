@@ -129,7 +129,6 @@ sudo make install
 
 # cppzmq
 git clone https://github.com/zeromq/cppzmq.git && cd cppzmq
-git checkout v4.8.0
 mkdir build && cd build && cmake ..
 make -j4
 sudo make install
