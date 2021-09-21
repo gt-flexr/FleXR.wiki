@@ -1,12 +1,12 @@
 # FleXR Dependencies
-## OpenCV4
-### From Package Manager
+## 1. OpenCV4
+### 1.1. From Package Manager
 If you don't need GPU acceleration, it is fine to install it from package manager.
 ```bash
 sudo apt update && sudo apt install libopencv-dev python3-opencv
 ```
 
-### From Source
+### 1.2. From Source
 #### Get OpenCV4 4.2.0 with dependencies
 ```bash
 sudo apt install build-essential cmake pkg-config unzip yasm checkinstall libjpeg-dev libpng-dev libtiff-dev libavcodec-dev libavformat-dev libswscale-dev libavresample-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libxvidcore-dev x264 libx264-dev libfaac-dev libmp3lame-dev libtheora-dev libdc1394-22 libdc1394-22-dev libxine2-dev libv4l-dev v4l-utils libfaac-dev libmp3lame-dev libvorbis-dev libgtk-3-dev libatlas-base-dev gfortran ocl-icd-opencl-dev
@@ -88,7 +88,7 @@ sudo make install
 
 ---
 
-## OpenGL & Vulkan
+## 2. OpenGL & Vulkan
 ```bash
 # OpenGL
 sudo apt install libglfw3-dev libgles2-mesa-dev mesa-utils freeglut3-dev libglu1-mesa libglu1-mesa-dev mesa-common-dev mesa-utils-extra libglew2.1 libglew-dev libgl1-mesa-glx libgl1-mesa-dev glmark2 glmark2-es2 libglm-dev
@@ -104,7 +104,7 @@ cmake .. && make -j$(nproc) && sudo make install
 
 ---
 
-## RaftLib
+## 3. RaftLib
 ```
 git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
 git checkout v2020.07.01
@@ -115,7 +115,7 @@ sudo make install
 
 ---
 
-## ZeroMQ
+## 4. ZeroMQ
 ```
 # libzmq
 sudo apt install libsodium-dev
@@ -134,8 +134,8 @@ sudo make install
 
 ---
 
-## FFmpeg
-### From Package Manager
+## 3. FFmpeg
+### 3.1. From Package Manager
 If you don't need hardware accelerated codecs such as NVCODEC, it is fine to install it from package manager.
 ```
 sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
@@ -149,7 +149,7 @@ sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   v4l-utils libfaac-dev libmp3lame-dev libvorbis-dev
 ```
 
-### From Source with NVCODEC
+### 3.2. From Source with NVCODEC
 NVCODEC is Nvidia CUDA accelerated encoder/decoder. If you have Nvidia GPU with CUDA & Nvidia-driver, follow these scripts.
 You need to checkout to the proper version of nv-codec-headers w.r.t. your Nvidia-driver version.
 You have to modify NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER, YOUR_CUDA_LIB_PATH, YOUR_CUDA_INCLUDE_PATH, YOUR_CUDA_LIB_PATH, and YOUR_PKG_CONFIG_PATH.
@@ -201,7 +201,7 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 
 ---
 
-## yaml-cpp
+## 4. yaml-cpp
 ```
 git clone https://github.com/jbeder/yaml-cpp.git && cd yaml-cpp
 git checkout yaml-cpp-0.6.3
@@ -212,7 +212,7 @@ sudo make install
 
 ---
 
-## spdlog
+## 5. spdlog
 ```
 git clone https://github.com/gabime/spdlog.git && cd spdlog
 git checkout v1.8.2
@@ -223,7 +223,7 @@ sudo make install
 
 ---
 
-## uvgRTP
+## 6. uvgRTP
 ```
 git clone https://github.com/jheo4/uvgRTP.git
 cd uvgRTP && git checkout install_test && mkdir build && cd build
@@ -232,7 +232,7 @@ sudo make install
 ```
 ---
 
-## rosbag
+## 7. rosbag
 ```
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 curl -sSL 'http://keyserver.ubuntu.com/pks/lookup?op=get&search=0xC1CF6E31E6BADE8868B172B4F42ED6FBAB17C654' | sudo apt-key add -
