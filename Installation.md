@@ -1,6 +1,6 @@
-# MXRE Installation
+# FleXR Installation
 ## Ubuntu
-### MXRE Dependencies
+### FleXR Dependencies
 #### 1. OpenCV: compile and install OpenCV from the source
 ```bash
 # Install libraries
@@ -263,10 +263,10 @@ echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc && source ~/.bashrc
 ```
 ---
 
-### MXRE Install
+### FleXR Install
 #### Get codes and compile
 ```
-git clone https://github.com/jheo4/mxre.git && cd mxre
+git clone https://github.com/jheo4/FleXR.git && cd FleXR
 mkdir builds && cd builds && cmake ..
 make -j4
 ```
