@@ -134,8 +134,8 @@ sudo make install
 
 ---
 
-## 3. FFmpeg
-### 3.1. From Package Manager
+## 5. FFmpeg
+### 5.1. From Package Manager
 If you don't need hardware accelerated codecs such as NVCODEC, it is fine to install it from package manager.
 ```
 sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
@@ -149,7 +149,7 @@ sudo apt-get update -qq && sudo apt-get -y install autoconf automake \
   v4l-utils libfaac-dev libmp3lame-dev libvorbis-dev
 ```
 
-### 3.2. From Source with NVCODEC
+### 5.2. From Source with NVCODEC
 NVCODEC is Nvidia CUDA accelerated encoder/decoder. If you have Nvidia GPU with CUDA & Nvidia-driver, follow these scripts.
 You need to checkout to the proper version of nv-codec-headers w.r.t. your Nvidia-driver version.
 You have to modify NVCODEC_VER_FOR_YOUR_NVIDIA_DRIVER, YOUR_CUDA_LIB_PATH, YOUR_CUDA_INCLUDE_PATH, YOUR_CUDA_LIB_PATH, and YOUR_PKG_CONFIG_PATH.
@@ -201,7 +201,7 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 
 ---
 
-## 4. yaml-cpp
+## 6. yaml-cpp
 ```
 git clone https://github.com/jbeder/yaml-cpp.git && cd yaml-cpp
 git checkout yaml-cpp-0.6.3
@@ -212,7 +212,7 @@ sudo make install
 
 ---
 
-## 5. spdlog
+## 7. spdlog
 ```
 git clone https://github.com/gabime/spdlog.git && cd spdlog
 git checkout v1.8.2
@@ -223,22 +223,30 @@ sudo make install
 
 ---
 
-## 6. uvgRTP
+## 8. uvgRTP
 ```
 git clone https://github.com/jheo4/uvgRTP.git
-cd uvgRTP && git checkout install_test && mkdir build && cd build
-cmake .. && make -j$(nproc)
+cd uvgRTP && mkdir build && cd build
+cmake -DDISABLE_CRYPTO=1 .. && make -j$(nproc)
 sudo make install
 ```
 ---
 
-## 7. rosbag
+## 9. rosbag
 ```
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 curl -sSL 'http://keyserver.ubuntu.com/pks/lookup?op=get&search=0xC1CF6E31E6BADE8868B172B4F42ED6FBAB17C654' | sudo apt-key add -
 sudo apt update
 sudo apt install ros-melodic-ros-base ros-melodic-rosbag
 echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc && source ~/.bashrc
+```
+---
+
+## 10. Catch2
+```
+git clone https://github.com/jheo4/Catch2.git
+cd Catch2
+sudo cmake --build build/ --target install
 ```
 ---
 
