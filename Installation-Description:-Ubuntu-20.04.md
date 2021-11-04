@@ -246,6 +246,7 @@ echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc && source ~/.bashrc
 ```
 git clone https://github.com/jheo4/Catch2.git
 cd Catch2
+cmake -Bbuild -H. -DBUILD_TESTING=OFF
 sudo cmake --build build/ --target install
 ```
 ---
