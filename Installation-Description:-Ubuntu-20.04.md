@@ -191,8 +191,9 @@ PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
   --enable-cuvid \
   --enable-nvenc \
   --enable-libnpp \
-  --extra-cflags="-fPIC YOUR_CUDA_INCLUDE_PATH" \ # ex) -I/usr/local/cuda/include
-  --extra-ldflags="-fPIC YOUR_CUDA_LIB_PATH" \ # ex) -L/usr/local/cuda/lib64
+  --enable-pic \
+  --extra-cflags="YOUR_CUDA_INCLUDE_PATH" \ # ex) -I/usr/local/cuda/include
+  --extra-ldflags="YOUR_CUDA_LIB_PATH" \ # ex) -L/usr/local/cuda/lib64
   --enable-nonfree && \
   make -j$(nproc) && \
   make install
