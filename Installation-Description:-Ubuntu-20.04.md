@@ -106,8 +106,7 @@ cmake .. && make -j$(nproc) && sudo make install
 
 ## 3. RaftLib
 ```
-git clone https://github.com/RaftLib/RaftLib.git && cd RaftLib
-git checkout v2020.07.01
+https://github.com/jheo4/RaftLib.git && cd RaftLib
 mkdir build && cd build && cmake ..
 make -j$(nproc) && make test
 sudo make install
