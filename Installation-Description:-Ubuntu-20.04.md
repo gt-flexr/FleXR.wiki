@@ -207,7 +207,7 @@ sudo cp $(pwd)/build/lib/pkgconfig/*.pc YOUR_PKG_CONFIG_PATH
 git clone https://github.com/jbeder/yaml-cpp.git && cd yaml-cpp
 git checkout yaml-cpp-0.6.3
 mkdir build && cd build
-cmake .. -DYAML_BUILD_SHARED_LIBS=OFF && make -j$(nproc) && ./test/yaml-cpp-tests
+cmake .. -DYAML_BUILD_SHARED_LIBS=ON && make -j$(nproc) && ./test/yaml-cpp-tests
 sudo make install
 ```
 
