@@ -174,7 +174,8 @@ export LD_LIBRARY_PATH=YOUR_CUDA_LIB_PATH # ex) /usr/local/cuda/lib64
 PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
 ./configure \
   --prefix="$(pwd)/build" \
-  --pkg-config-flags="--static" \
+  --enable-shared \
+  --enable-pic \
   --extra-libs="-lpthread -lm" \
   --bindir="$(pwd)/build/bin" \
   --enable-gpl \
@@ -191,7 +192,6 @@ PKG_CONFIG_PATH="$(pwd)/build/lib/pkgconfig" &&
   --enable-cuvid \
   --enable-nvenc \
   --enable-libnpp \
-  --enable-pic \
   --extra-cflags="YOUR_CUDA_INCLUDE_PATH" \ # ex) -I/usr/local/cuda/include
   --extra-ldflags="YOUR_CUDA_LIB_PATH" \ # ex) -L/usr/local/cuda/lib64
   --enable-nonfree && \
