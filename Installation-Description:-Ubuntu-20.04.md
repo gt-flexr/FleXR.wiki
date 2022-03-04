@@ -255,16 +255,9 @@ sudo cmake --build build/ --target install
 ### Get codes and compile
 ```
 git clone https://github.com/jheo4/FleXR.git && cd FleXR
-mkdir builds && cd builds && cmake ..
+mkdir build && cd build && cmake ..
 make -j$(nproc)
-```
-
-### Resources
-All graphics resources for examples can be found [here](https://drive.google.com/drive/folders/15-M4U2OQS29UK85EzUB_a-TwBy_j5TCH). Download graphic models and video into mixre_project_home/resources.
-```
-# Generate input frames from video files
-mkdir 1080p && mkdir 720p && mkdir 480p
-ffmpeg  -i 1080p.mkv -vf fps=15 1080p/video_%06d.png
-ffmpeg  -i 720p.mkv -vf fps=15 720p/video_%06d.png
-ffmpeg  -i 480p.mkv -vf fps=15 480p/video_%06d.png
+sudo make install
+# For testing
+pkg-config --libs --cflags flexr
 ```
