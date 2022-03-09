@@ -225,6 +225,7 @@ sudo make install
 
 ## 8. uvgRTP
 ```
+sudo apt install libcrypto++-dev
 git clone https://github.com/jheo4/uvgRTP.git
 cd uvgRTP && mkdir build && cd build
 cmake -DDISABLE_CRYPTO=1 .. && make -j$(nproc)
