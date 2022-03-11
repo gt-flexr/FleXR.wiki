@@ -252,6 +252,12 @@ sudo cmake --build build/ --target install
 ```
 ---
 
+## 10. Boost
+```
+sudo apt-get install libboost-all-dev
+```
+---
+
 ## FleXR Install
 ### Get codes and compile
 ```
