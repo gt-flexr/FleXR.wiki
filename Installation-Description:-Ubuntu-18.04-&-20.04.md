@@ -273,6 +273,14 @@ sudo apt-get install libboost-all-dev
 ```
 ---
 
+## 11. Shared memory queue
+```
+git clone https://github.com/gt-flexr/FleXR_ShmQ.git
+cd FleXR_ShmQ && mkdir build && cd build && cmake ..
+make -j$(nproc)
+sudo make install
+```
+---
 ## FleXR Install
 ### Get codes and compile
 ```
