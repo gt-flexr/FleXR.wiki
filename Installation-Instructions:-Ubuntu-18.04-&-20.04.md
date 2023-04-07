@@ -1,5 +1,5 @@
 # Docker Container Option
-Because FleXR is dependent on several libraries, we provide [containers](https://hub.docker.com/r/jheo4/flexr/tags) via Dockerhuh to address the setup complexity and compatibility issues of the libraries.
+Because FleXR is dependent on several libraries, we provide [containers](https://hub.docker.com/r/jheo4/flexr/tags) via Dockerhub to address the setup complexity and compatibility issues of the libraries.
 
 If you don't have GPU or the current container for nvidia GPU is incompatible, you should follow the below instructions to setup FleXR locally or create your own container.
 
