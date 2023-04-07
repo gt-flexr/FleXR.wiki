@@ -54,7 +54,7 @@ user:~/FleXR$ mkdir build && cd build
 user:~/FleXR/build$ cmake .. && make -j$(nproc)
 user:~/FleXR/build$ cd ~/FleXR/bin
 
-# Run simple Local
+# Run simple Local -- You can move the AR overlay with keyboards (WASD + QE) and reset its location with (R)
 user:~/FleXR/bin$ ./runner -y ../examples/poc/simple_local.yaml
 
 # Run simple Perception
