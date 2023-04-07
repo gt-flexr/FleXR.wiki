@@ -33,15 +33,15 @@ With this tutorial, you locally emulate a sample AR pipeline in 4 different depl
 
 * **Perception**: running the perception kernel (Marker Detector) remotely with remote connections
 
-![](https://github.com/gt-flexr/FleXR_Page/blob/main/figs/perception.jpeg)
+![](https://github.com/gt-flexr/FleXR_Page/blob/main/figs/perception.jpeg?raw=true)
 
 * **Renderer**: running the renderer kernel (Retector) remotely with remote connections
 
-![](https://github.com/gt-flexr/FleXR_Page/blob/main/figs/renderer.jpeg)
+![](https://github.com/gt-flexr/FleXR_Page/blob/main/figs/renderer.jpeg?raw=true)
 
 * **Full Offloading**: running the perception and renderer kernels remotely with remote connections
 
-![](https://github.com/gt-flexr/FleXR_Page/blob/main/figs/full.jpeg)
+![](https://github.com/gt-flexr/FleXR_Page/blob/main/figs/full.jpeg?raw=true)
 
 ## Run!
 ```
