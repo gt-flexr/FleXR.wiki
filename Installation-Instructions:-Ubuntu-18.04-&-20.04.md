@@ -288,3 +288,7 @@ git clone https://github.com/jheo4/FleXR.git && cd FleXR
 mkdir build && cd build && cmake ..
 make -j$(nproc)
 ```
+
+### Increase UDP buffer size
+sudo sysctl -w net.core.rmem_max=26214400
+sudo sysctl -w net.core.rmem_default=26214400
