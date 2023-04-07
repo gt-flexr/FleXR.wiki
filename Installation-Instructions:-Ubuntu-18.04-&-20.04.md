@@ -281,13 +281,10 @@ make -j$(nproc)
 sudo make install
 ```
 ---
-## FleXR Install
+## Get FleXR
 ### Get codes and compile
 ```
 git clone https://github.com/jheo4/FleXR.git && cd FleXR
 mkdir build && cd build && cmake ..
 make -j$(nproc)
-sudo make install
-# For testing
-pkg-config --libs --cflags flexr
 ```
